@@ -2,8 +2,8 @@
  Quickdist's ChangeLog
 =======================
 
-Unreleased
-==========
+0.17.1 (2026-12-22)
+===================
 
 * Fixed archive checksum computation on recent SBCL versions by using a
   byte stream with an explicit element type.
