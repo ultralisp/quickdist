@@ -159,7 +159,7 @@ canonical-distinfo-url: {{base-url}}/{{name}}/{{version}}/distinfo.txt
 
 
 (defun tar-content-sha1 (path)
-  (let ((octets (babel-streams:with-output-to-sequence (buffer)
+  (let ((octets (babel-streams:with-output-to-sequence (buffer :element-type '(unsigned-byte 8))
                   (tar (list "-xOf" path)
                        :output buffer))))
     (ironclad:byte-array-to-hex-string
