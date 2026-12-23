@@ -277,14 +277,16 @@ dependency-def := simple-component-name
                | ( :version simple-component-name version-specifier )
                | ( :require module-name )
 
-If this function return nil, then such dependency should be ignored.
+Return NIL for dependencies that the distribution index should omit.
+The index lists unconditional system names. ASDF evaluates feature conditions
+from the system definition when it loads the system.
 "
   (etypecase dep
     (null nil)
     (list
      (normalize-dependency-name
       (case (first dep)
-        (:feature (third dep))
+        (:feature nil)
         (:version (second dep))
         ;; Require is an implementation dependent
         ;; mechanism and we'll return nil to ignore
