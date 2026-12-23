@@ -14,9 +14,18 @@
                cl-mustache
                function-cache
                log4cl)
+  :in-order-to ((test-op (test-op "quickdist/tests")))
   :serial t
   :components ((:file "package")
                (:file "quickdist"))
   :perform (compile-op :before (o c)
                        #+ros.installing
                        (roswell:roswell '("install" "40ants/defmain"))))
+
+
+(defsystem "quickdist/tests"
+  :depends-on ("quickdist")
+  :components ((:file "tests/feature-dependencies"))
+  :perform (test-op (operation system)
+             (declare (ignore operation system))
+             (uiop:symbol-call :quickdist-tests :test-feature-dependencies)))

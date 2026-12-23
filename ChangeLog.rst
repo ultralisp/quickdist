@@ -2,6 +2,14 @@
  Quickdist's ChangeLog
 =======================
 
+0.17.2 (2026-12-23)
+===================
+
+* Omit ASDF feature dependencies from ``systems.txt``. This lets ASDF resolve
+  them for the Lisp implementation that loads the system. For offline bundles
+  built from the index, explicitly include any active feature dependencies
+  that the bundle needs.
+
 0.17.1 (2026-12-22)
 ===================
 
